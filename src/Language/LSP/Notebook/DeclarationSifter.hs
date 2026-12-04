@@ -135,8 +135,8 @@ partitionIndices originalLines declarations = (allSiftedIndices, nonSiftedIndice
     -- Group by declaration type in desired order
     includeRanges = [range | (Include, range) <- declRanges]
     usingRanges = [range | (UsingDirective, range) <- declRanges]
-    classRanges = [range | (CXXRecord, range) <- declRanges]
-    functionRanges = [range | (Function, range) <- declRanges]
+    classRanges = [range | (t, range) <- declRanges, t `elem` [CXXRecord, ClassTemplate]]
+    functionRanges = [range | (t, range) <- declRanges, t `elem` [Function, FunctionTemplate]]
 
     -- Sifted indices in OUTPUT order (includes, using, classes, functions, vars)
     allSiftedIndices = concatMap rangeToIndices (includeRanges ++ usingRanges ++ classRanges ++ functionRanges)

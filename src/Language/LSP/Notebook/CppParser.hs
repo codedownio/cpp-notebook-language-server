@@ -14,6 +14,8 @@ data CppDeclType =
   | Var
   | Function
   | CXXRecord
+  | ClassTemplate
+  | FunctionTemplate
   | TopLevelStmt
   | Include
   | Other Text
@@ -25,6 +27,8 @@ instance FromJSON CppDeclType where
     "Var" -> pure Var
     "Function" -> pure Function
     "CXXRecord" -> pure CXXRecord
+    "ClassTemplate" -> pure ClassTemplate
+    "FunctionTemplate" -> pure FunctionTemplate
     "TopLevelStmt" -> pure TopLevelStmt
     "Include" -> pure Include
     other -> pure (Other other)
