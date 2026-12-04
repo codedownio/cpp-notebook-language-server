@@ -120,7 +120,7 @@ parseCppCode (DeclarationSifterParams {parserCommand}) doc = do
     ExitSuccess -> case parseCppDeclarations (T.pack stdout) of
       Left err -> return $ Left [i|Failed to parse C++: #{err}. Stdout: #{stdout}. Stderr: #{stderr}.|]
       Right x -> return $ Right x
-    ExitFailure n -> return $ Left ([i|cling-parser failed with code #{n}: |] <> stderr)
+    ExitFailure n -> return $ Left ([i|cpp-cell-parser failed with code #{n}: |] <> stderr)
   where
     docToText :: Doc -> Text
     docToText = T.intercalate "\n" . docToList

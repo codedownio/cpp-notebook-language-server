@@ -27,7 +27,7 @@ spec :: TopSpec
 spec = describe "Example4" $ do
   it "produces expected output" $ do
     let inputDoc = listToDoc (T.splitOn "\n" testCode)
-    (outputDoc, _ :: DeclarationSifter, _) <- project (DeclarationSifterParams "cling-parser" "__notebook_exec") inputDoc
+    (outputDoc, _ :: DeclarationSifter, _) <- project (DeclarationSifterParams "cpp-cell-parser" "__notebook_exec") inputDoc
     T.intercalate "\n" (docToList outputDoc) `shouldBe` expectedFinalOutput
 
   describe "position transformations" $ do

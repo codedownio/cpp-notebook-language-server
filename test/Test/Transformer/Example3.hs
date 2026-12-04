@@ -39,7 +39,7 @@ spec :: TopSpec
 spec = describe "Example3" $ do
   it "produces expected output" $ do
     let inputDoc = listToDoc (T.splitOn "\n" testCode)
-    (outputDoc, sifter :: DeclarationSifter, eitherErr) <- project (DeclarationSifterParams "cling-parser" "__notebook_exec") inputDoc
+    (outputDoc, sifter :: DeclarationSifter, eitherErr) <- project (DeclarationSifterParams "cpp-cell-parser" "__notebook_exec") inputDoc
     eitherErr `shouldBe` Right ()
     T.intercalate "\n" (docToList outputDoc) `shouldBe` expectedFinalOutput
 

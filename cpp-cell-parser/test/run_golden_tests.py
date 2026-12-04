@@ -14,7 +14,7 @@ def run_test(input_file, expected_output_file):
     try:
         # Run nix run with input file
         result = subprocess.run(
-            ["nix", "run"],
+            ["nix", "run", ".#cpp-cell-parser"],
             input=input_file.read_text(),
             text=True,
             capture_output=True,
@@ -92,7 +92,7 @@ def update_golden_files():
         
         try:
             result = subprocess.run(
-                ["nix", "run"],
+                ["nix", "run", ".#cpp-cell-parser"],
                 input=input_file.read_text(),
                 text=True,
                 capture_output=True,
