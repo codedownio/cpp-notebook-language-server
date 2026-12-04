@@ -60,7 +60,7 @@ spec :: TopSpec
 spec = describe "Example1" $ do
   it "produces expected output" $ do
     let inputDoc = listToDoc (T.splitOn "\n" testCode)
-    (outputDoc, _ :: DeclarationSifter, _) <- project (DeclarationSifterParams "cling-parser" "__notebook_exec") inputDoc
+    (outputDoc, _ :: DeclarationSifter, _) <- project (DeclarationSifterParams "cpp-cell-parser" "__notebook_exec") inputDoc
     T.intercalate "\n" (docToList outputDoc) `shouldBe` expectedFinalOutput
 
   describe "position transformations" $ do
@@ -70,7 +70,7 @@ spec = describe "Example1" $ do
 
     it "clamps column to 0 when untransforming from indentation area" $ do
       let inputDoc = listToDoc (T.splitOn "\n" testCode)
-      (_, sifter :: DeclarationSifter, _) <- project (DeclarationSifterParams "cling-parser" "__notebook_exec") inputDoc
+      (_, sifter :: DeclarationSifter, _) <- project (DeclarationSifterParams "cpp-cell-parser" "__notebook_exec") inputDoc
       Just pos <- return $ untransformPosition sifter (Position 13 1)
       pos `shouldBe` Position 7 0
 

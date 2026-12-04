@@ -201,8 +201,8 @@ getProjectRoot = do
 transformRoundTripCode :: (MonadIO m, MonadFail m) => Text -> Position -> Position -> m ()
 transformRoundTripCode testCode from to = do
   let inputDoc = listToDoc (T.splitOn "\n" testCode)
-  (_, sifter :: DeclarationSifter, _) <- project (DeclarationSifterParams "cling-parser" "__notebook_exec") inputDoc
-  let params = DeclarationSifterParams "cling-parser" "__notebook_exec"
+  (_, sifter :: DeclarationSifter, _) <- project (DeclarationSifterParams "cpp-cell-parser" "__notebook_exec") inputDoc
+  let params = DeclarationSifterParams "cpp-cell-parser" "__notebook_exec"
   transformRoundTrip sifter from to
 
 transformRoundTrip :: (MonadIO m, MonadFail m) => DeclarationSifter -> Position -> Position -> m ()

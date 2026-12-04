@@ -1,0 +1,17 @@
+#include <iostream>
+#include <map>
+#define SQUARE(x) ((x) * (x))
+#define DECL_INT(name) int name = 5;
+DECL_INT(z)
+template <typename T> struct Box { T value; };
+Box<int> bi{3};
+class Base { public: virtual ~Base() = default; virtual int f() const = 0; };
+class Derived : public Base { public: int f() const override { return 1; } };
+extern "C" int c_func(int);
+static_assert(sizeof(int) == 4, "int size");
+std::map<std::string, int> m;
+m["a"] = 1;
+if (m.size() > 0) { std::cout << SQUARE(3) << std::endl; }
+int g(int);
+int g(int a) { return a; }
+std::cout << g(2)

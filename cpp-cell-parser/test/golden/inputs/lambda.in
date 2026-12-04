@@ -1,0 +1,3 @@
+int x = 1;
+auto f = [](int y) { return y + x; };
+f(2)

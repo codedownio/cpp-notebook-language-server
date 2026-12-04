@@ -44,56 +44,51 @@
           tar -czvf $out/$name.tar.gz -C to_zip .
         '';
 
-        # Build our minimal parser (unwrapped)
-        cling-parser-unwrapped = pkgs.clangStdenv.mkDerivation {
-          pname = "minimal-cling-parser";
-          version = "0.1.0";
+        # The C++ kernel (xeus-cpp) runs on CppInterOp's clang-repl backend, so parse
+        # cells with the same clang and the same interpreter flags.
+        inherit (pkgs) cpp-interop;
+        llvmPackages = pkgs.llvmPackages_21;
 
-          src = ./cling-parser;
+        # Build our parser (unwrapped)
+        cpp-cell-parser-unwrapped = llvmPackages.stdenv.mkDerivation {
+          pname = "cpp-cell-parser";
+          version = "0.2.0";
+
+          src = ./cpp-cell-parser;
 
           nativeBuildInputs = [ pkgs.cmake ];
-          buildInputs = with pkgs; [
-            cling.unwrapped
-            llvmPackages_18.llvm
+          buildInputs = [
+            llvmPackages.llvm
+            llvmPackages.clang-unwrapped
           ];
 
           cmakeBuildType = "Release";
 
           meta = with pkgs.lib; {
-            description = "Minimal C++ parser using Cling interpreter";
+            description = "Minimal C++ cell parser using clang's incremental parser";
             license = licenses.bsd3;
             platforms = platforms.unix;
-            mainProgram = "cling-parser";
+            mainProgram = "cpp-cell-parser";
           };
         };
 
-        # Wrapped version with proper cling flags
-        cling-parser = cling-parser-unwrapped.overrideAttrs (oldAttrs: {
+        # Wrapped version with the resource dir and include paths the parser needs
+        cpp-cell-parser = cpp-cell-parser-unwrapped.overrideAttrs (oldAttrs: {
           nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.makeWrapper ];
 
-          # cling-parser needs a collection of flags to start up properly, so wrap it by default.
-          # We'll provide the unwrapped version as a passthru
-          flags = pkgs.cling.flags ++ [
-            "-resource-dir"
-            "${pkgs.cling.unwrapped}"
-            "-L"
-            "${pkgs.cling.unwrapped}/lib"
-            "-l"
-            "${pkgs.cling.unwrapped}/lib/cling.so"
-          ];
+          flags = cpp-interop.interpreterArgs;
 
           fixupPhase = ''
             runHook preFixup
 
-            wrapProgram $out/bin/cling-parser \
-              --argv0 $out/bin/.cling-parser-wrapped \
+            wrapProgram $out/bin/cpp-cell-parser \
               --add-flags "$flags"
 
             runHook postFixup
           '';
 
           passthru = (oldAttrs.passthru or { }) // {
-            unwrapped = cling-parser-unwrapped;
+            unwrapped = cpp-cell-parser-unwrapped;
           };
         });
 
@@ -102,7 +97,7 @@
         } ''
           mkdir -p $out/bin
           makeWrapper ${cnls}/bin/cpp-notebook-language-server $out/bin/cpp-notebook-language-server \
-            --prefix PATH : ${cling-parser}/bin
+            --prefix PATH : ${cpp-cell-parser}/bin
         '';
 
         testExe = flake.packages."cpp-notebook-language-server:test:cpp-notebook-language-server-test";
@@ -114,7 +109,7 @@
           pcre
           zlib
 
-          cling-parser
+          cpp-cell-parser
         ];
 
       in
@@ -131,7 +126,7 @@
 
             default = static;
 
-            inherit cling-parser;
+            inherit cpp-cell-parser;
 
             dynamicWrapped = mkWrapped dynamic;
             staticWrapped = mkWrapped static;
@@ -141,7 +136,7 @@
             } ''
               mkdir -p $out/bin
               makeWrapper ${testExe}/bin/cpp-notebook-language-server-test $out/bin/cpp-notebook-language-server-test \
-                --prefix PATH : ${cling-parser}/bin
+                --prefix PATH : ${cpp-cell-parser}/bin
             '';
 
             static = flakeStatic.packages."cpp-notebook-language-server:exe:cpp-notebook-language-server";
