@@ -1,5 +1,10 @@
 # Changelog for cpp-notebook-language-server
 
+## 0.3.0.0
+
+* Parse cells with clang's incremental parser, the one the xeus-cpp kernel uses, instead of cling. The parser is now called `cpp-cell-parser`
+* Move class and function templates out of the exec wrapper
+
 ## 0.2.9.0
 
 * Transform textDocument/foldingRange, so a cell's folds land on the notebook's lines
