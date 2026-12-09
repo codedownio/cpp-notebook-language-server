@@ -10,7 +10,7 @@ system-ghc: true
 
 extra-deps:
 - git: https://github.com/codedownio/notebook-language-server-core.git
-  commit: 1bcb9bd0668bba216bfd8efb399b47659140ab67
+  commit: 6fac99044ff82b540dd306881526541d83a97d8c
 
 - git: https://github.com/codedownio/sandwich
   # long-running-nodes branch
