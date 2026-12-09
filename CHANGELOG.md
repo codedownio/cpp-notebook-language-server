@@ -1,5 +1,9 @@
 # Changelog for cpp-notebook-language-server
 
+## 0.3.1.0
+
+* Treat .md, .typ and .tex documents as notebooks, like .ipynb
+
 ## 0.3.0.0
 
 * Parse cells with clang's incremental parser, the one the xeus-cpp kernel uses, instead of cling. The parser is now called `cpp-cell-parser`
